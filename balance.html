@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Balance | Visual Finance Tracker{% endblock %}
+{% block content %}
+<div class="grid2">
+  <div class="panel">
+    <h2>Current balance</h2>
+    <p class="muted">Enter your balance at the start of each month.</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Month<input type="month" name="month" value="{{ current_month }}" pattern="\d{4}-\d{2}" placeholder="YYYY-MM" required></label>
+      <label>Balance (&#8377;)<input type="number" name="amount" min="0" step="0.01" required></label>
+      <button class="btn primary" type="submit">Save current balance</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>History</h2>
+    {% if rows %}
+    <table><tr><th>Month</th><th class="r">Balance</th></tr>
+      {% for r in rows %}<tr><td>{{ r['month'] }}</td><td class="r">{{ r['amount']|money }}</td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="muted">No balances saved yet.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

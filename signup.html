@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Create account | Visual Finance Tracker{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <h2>Create your account</h2>
+  <form method="post" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Name<input name="name" value="{{ form.get('name','') }}" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" value="{{ form.get('email','') }}" required></label>
+    <label>Password (min 6 characters)<input name="password" type="password" minlength="6" required></label>
+    <label>Date of birth<input name="dob" id="dob" type="date" value="{{ form.get('dob','') }}" required></label>
+    <label>Age<input id="age" readonly placeholder="Calculated from date of birth"></label>
+    <label>Occupation
+      <select name="occupation" id="occ">
+        {% for o in occupations %}<option {{ 'selected' if form.get('occupation') == o }}>{{ o }}</option>{% endfor %}
+      </select>
+    </label>
+    <label><span id="orgLabel">School name</span><input name="organization" value="{{ form.get('organization','') }}" maxlength="120" required></label>
+    <fieldset><legend>Earning?</legend>
+      <label class="radio"><input type="radio" name="earning" value="Yes" {{ 'checked' if form.get('earning') == 'Yes' }}> Yes</label>
+      <label class="radio"><input type="radio" name="earning" value="No" {{ 'checked' if form.get('earning', 'No') == 'No' }}> No</label>
+    </fieldset>
+    <button class="btn primary" type="submit">Create my account</button>
+  </form>
+  <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var dob=document.getElementById("dob"), age=document.getElementById("age"),
+      occ=document.getElementById("occ"), lab=document.getElementById("orgLabel");
+  function setAge(){
+    if(!dob.value){age.value="";return;}
+    var d=new Date(dob.value), t=new Date(), a=t.getFullYear()-d.getFullYear(), m=t.getMonth()-d.getMonth();
+    if(m<0||(m===0&&t.getDate()<d.getDate())) a--;
+    age.value=a>=0?a:"";
+  }
+  function setOrg(){lab.textContent=occ.value==="Student"?"School name":"Organization name";}
+  dob.addEventListener("change",setAge); occ.addEventListener("change",setOrg); setAge(); setOrg();
+})();
+</script>
+{% endblock %}

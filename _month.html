@@ -1,0 +1,8 @@
+<form method="get" class="monthpick">
+  <label>Month
+    <select name="month" onchange="this.form.submit()">
+      {% for m in months %}<option value="{{ m }}" {{ 'selected' if m == mk }}>{{ m }}</option>{% endfor %}
+    </select>
+  </label>
+  <noscript><button class="btn ghost" type="submit">Go</button></noscript>
+</form>

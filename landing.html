@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">A Python project</p>
+    <h1>Manage. Track. Visualize.</h1>
+    <p class="lead">Record your monthly balance, log daily spendings and savings, and see exactly how much extra you can save, calculated automatically.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('signup') }}">Create account</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">Log in</a>
+      <form method="post" action="{{ url_for('demo') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn gold" type="submit">Try demo account</button>
+      </form>
+    </div>
+  </div>
+  <div class="hero-art">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="Visual Finance Tracker logo" width="260" height="260">
+  </div>
+</section>
+<section class="grid3">
+  <div class="card"><h3>Balance</h3><p>Enter your current balance each month.</p></div>
+  <div class="card"><h3>Spendings</h3><p>Log food, transport, rent, shopping and more, every day.</p></div>
+  <div class="card"><h3>Savings</h3><p>Track loans, EMI, PF and other goals with progress charts.</p></div>
+</section>
+{% endblock %}

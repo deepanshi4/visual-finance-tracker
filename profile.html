@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Profile | Visual Finance Tracker{% endblock %}
+{% block content %}
+<div class="panel narrow">
+  <h2>Your profile</h2>
+  <dl class="prof">
+    <dt>Name</dt><dd>{{ u['name'] }}</dd>
+    {% if u['email'] %}<dt>Email</dt><dd>{{ u['email'] }}</dd>{% endif %}
+    <dt>Date of birth</dt><dd>{{ u['dob'] }}</dd>
+    <dt>Age</dt><dd>{{ age }}</dd>
+    <dt>Occupation</dt><dd>{{ u['occupation'] }}</dd>
+    <dt>{{ 'School' if u['occupation'] == 'Student' else 'Organization' }}</dt><dd>{{ u['organization'] }}</dd>
+    <dt>Earning</dt><dd>{{ u['earning'] }}</dd>
+  </dl>
+  <form method="post" action="{{ url_for('delete_account') }}" onsubmit="return confirm('Delete your account and all data? This cannot be undone.');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn danger" type="submit">Delete my account and data</button>
+  </form>
+</div>
+{% endblock %}
