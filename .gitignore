@@ -1,0 +1,5 @@
+finance.db
+.secret_key
+__pycache__/
+venv/
+.venv/
